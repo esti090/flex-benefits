@@ -19,16 +19,16 @@ export function BudgetSummary({ employee, benefits, requests, month }: Props) {
   return (
     <section aria-labelledby="budget-title" className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
       <h2 id="budget-title" className="text-sm font-medium text-slate-500">
-        Presupuesto del mes
+        Monthly budget
       </h2>
       <p className="mt-2 text-3xl font-semibold tracking-tight">
         {formatCurrency(employee.monthlyBudget - used)}
         <span className="ml-2 text-base font-normal text-slate-500">
-          disponibles de {formatCurrency(employee.monthlyBudget)}
+          left of {formatCurrency(employee.monthlyBudget)}
         </span>
       </p>
       <div className="mt-4">
-        <ProgressBar value={used} max={employee.monthlyBudget} label="Presupuesto usado" />
+        <ProgressBar value={used} max={employee.monthlyBudget} label="Budget used" />
       </div>
 
       <ul className="mt-6 space-y-3">
@@ -43,7 +43,7 @@ export function BudgetSummary({ employee, benefits, requests, month }: Props) {
             <ProgressBar
               value={byCategory[category]}
               max={limitByCategory(category)}
-              label={`Uso de ${CATEGORY_LABELS[category]}`}
+              label={`${CATEGORY_LABELS[category]} usage`}
             />
           </li>
         ))}
