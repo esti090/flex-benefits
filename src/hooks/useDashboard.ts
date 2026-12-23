@@ -3,7 +3,7 @@ import type { BenefitsApi } from '../api/benefitsApi';
 import { dashboardReducer, initialState } from '../state/dashboardReducer';
 import type { NewAllocation } from '../types';
 
-const messageOf = (e: unknown) => (e instanceof Error ? e.message : 'Ha ocurrido un error inesperado');
+const messageOf = (e: unknown) => (e instanceof Error ? e.message : 'An unexpected error occurred');
 
 export function useDashboard(api: BenefitsApi) {
   const [state, dispatch] = useReducer(dashboardReducer, initialState);
@@ -11,7 +11,7 @@ export function useDashboard(api: BenefitsApi) {
   const load = useCallback(async (signal?: { cancelled: boolean }) => {
     dispatch({ type: 'load' });
     try {
-      // Las tres peticiones son independientes: se lanzan en paralelo.
+      // The three requests are independent, so they run in parallel.
       const [employee, benefits, requests] = await Promise.all([
         api.getEmployee(),
         api.getBenefits(),
