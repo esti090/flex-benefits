@@ -19,7 +19,7 @@ const ready = (requests: AllocationRequest[]): DashboardState => ({
 });
 
 describe('dashboardReducer', () => {
-  it('añade las solicitudes nuevas al principio', () => {
+  it('adds new requests at the top', () => {
     const state = dashboardReducer(ready([request('a', '2026-12-01')]), {
       type: 'requestCreated',
       request: request('b', '2026-12-02'),
@@ -27,7 +27,7 @@ describe('dashboardReducer', () => {
     expect(state.status === 'ready' && state.requests.map((r) => r.id)).toEqual(['b', 'a']);
   });
 
-  it('restaura una solicitud tras un fallo, en su posición por fecha', () => {
+  it('restores a request after a failure, in its date position', () => {
     const a = request('a', '2026-12-03');
     const b = request('b', '2026-12-02');
     const c = request('c', '2026-12-01');
@@ -36,7 +36,7 @@ describe('dashboardReducer', () => {
     expect(state.status === 'ready' && state.requests.map((r) => r.id)).toEqual(['a', 'b', 'c']);
   });
 
-  it('ignora acciones de datos mientras está cargando', () => {
+  it('ignores data actions while loading', () => {
     const loading: DashboardState = { status: 'loading' };
     expect(dashboardReducer(loading, { type: 'requestRemoved', id: 'x' })).toBe(loading);
   });
