@@ -16,7 +16,7 @@ export default function App({ api }: { api: BenefitsApi }) {
   if (state.status === 'loading') {
     return (
       <main className="grid min-h-screen place-items-center" aria-busy="true">
-        <p className="text-slate-500">Cargando tus beneficios…</p>
+        <p className="text-slate-500">Loading your benefits…</p>
       </main>
     );
   }
@@ -25,14 +25,14 @@ export default function App({ api }: { api: BenefitsApi }) {
     return (
       <main className="grid min-h-screen place-items-center p-6">
         <div role="alert" className="max-w-sm text-center">
-          <p className="font-medium">No hemos podido cargar tus datos</p>
+          <p className="font-medium">We couldn't load your data</p>
           <p className="mt-1 text-sm text-slate-600">{state.error}</p>
           <button
             type="button"
             onClick={reload}
             className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
           >
-            Reintentar
+            Try again
           </button>
         </div>
       </main>
@@ -50,13 +50,13 @@ export default function App({ api }: { api: BenefitsApi }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <p className="font-semibold">Flex Benefits</p>
           <p className="text-sm text-slate-600">
-            Hola, <span className="font-medium text-slate-900">{employee.name.split(' ')[0]}</span>
+            Hi, <span className="font-medium text-slate-900">{employee.name.split(' ')[0]}</span>
           </p>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Tu retribución flexible · {formatMonth(month)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Your flexible compensation · {formatMonth(month)}</h1>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-1">
