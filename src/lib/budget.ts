@@ -1,6 +1,6 @@
 import type { AllocationRequest, Benefit, CategoryId, Employee } from '../types';
 
-/** Las solicitudes rechazadas no consumen presupuesto. */
+/** Rejected requests do not use budget. */
 const counts = (r: AllocationRequest) => r.status !== 'rejected';
 
 const roundCents = (n: number) => Math.round(n * 100) / 100;
@@ -30,7 +30,7 @@ export function remainingBudget(
   return roundCents(employee.monthlyBudget - usedInMonth(requests, month));
 }
 
-/** Cuánto se puede asignar todavía a un beneficio: el menor entre su límite y el presupuesto libre. */
+/** How much can still be allocated to a benefit: the lower of its limit and the free budget. */
 export function availableForBenefit(
   employee: Employee,
   benefit: Benefit,
