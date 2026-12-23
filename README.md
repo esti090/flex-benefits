@@ -1,76 +1,76 @@
 # Flex Benefits
 
-Panel de **retribución flexible** para empleados: cada persona ve su presupuesto mensual, lo reparte entre beneficios (comida, transporte, guardería, formación, salud) y sigue el estado de sus solicitudes.
+**Flexible compensation** dashboard for employees: each person sees their monthly budget, splits it across benefits (meals, transport, childcare, training, health) and tracks the status of their requests.
 
 **Demo:** https://esti090.github.io/flex-benefits/
 
-![Captura del panel](docs/screenshot.png)
+![Dashboard screenshot](docs/screenshot.png)
 
 ## Stack
 
-- **React 19 + TypeScript** (modo `strict`, `noUncheckedIndexedAccess`)
+- **React 19 + TypeScript** (`strict` mode, `noUncheckedIndexedAccess`)
 - **Tailwind CSS v4**
-- **Vite** para desarrollo y build
-- **Zod** para validar formularios
-- **Vitest + Testing Library** para tests unitarios y de integración
-- **GitHub Actions**: typecheck, tests y despliegue automático a GitHub Pages en cada push a `main`
+- **Vite** for development and builds
+- **Zod** for form validation
+- **Vitest + Testing Library** for unit and integration tests
+- **GitHub Actions**: typecheck, tests and automatic deployment to GitHub Pages on every push to `main`
 
-## Qué hace
+## Features
 
-- Resumen del presupuesto del mes con el uso por categoría.
-- Buscador y filtro de beneficios. Cada tarjeta muestra cuánto puedes asignar todavía.
-- Formulario de asignación con validación en tiempo real. El máximo es el menor entre el límite del beneficio y el presupuesto que te queda.
-- Historial de solicitudes con su estado (pendiente, aprobada o rechazada). Las pendientes se pueden cancelar.
-- Estados de carga, error con reintento y listas vacías.
+- Monthly budget summary with usage per category.
+- Benefit search and filter. Each card shows how much you can still allocate.
+- Allocation form with real-time validation. The maximum is the lower of the benefit limit and your remaining budget.
+- Request history with status (pending, approved or rejected). Pending requests can be cancelled.
+- Loading, error-with-retry and empty states.
 
-## Decisiones técnicas
+## Technical decisions
 
-**API REST detrás de una interfaz.** Los componentes dependen de `BenefitsApi`, no de `fetch`. Hay dos implementaciones:
-`createHttpApi` (REST real: `GET /me`, `GET /benefits`, `GET /requests`, `POST /requests`, `DELETE /requests/:id`) y `createMockApi` (en memoria, con latencia y errores configurables). Si existe `VITE_API_URL` se usa la real; si no, la simulada. Gracias a esto la demo funciona sin backend y los tests no necesitan red.
+**REST API behind an interface.** Components depend on `BenefitsApi`, not on `fetch`. There are two implementations:
+`createHttpApi` (real REST: `GET /me`, `GET /benefits`, `GET /requests`, `POST /requests`, `DELETE /requests/:id`) and `createMockApi` (in memory, with configurable latency and errors). If `VITE_API_URL` is set, the real one is used; otherwise, the mock. This lets the demo run without a backend and keeps tests off the network.
 
-**Lógica de negocio separada de la UI.** Los cálculos de presupuesto (`src/lib/budget.ts`) y la validación (`src/lib/validation.ts`) son funciones puras, testeadas por separado. Los importes se redondean a céntimos para evitar errores de coma flotante (`0.1 + 0.2`).
+**Business logic separated from the UI.** Budget calculations (`src/lib/budget.ts`) and validation (`src/lib/validation.ts`) are pure functions, tested on their own. Amounts are rounded to cents to avoid floating-point errors (`0.1 + 0.2`).
 
-**Estado con `useReducer`.** Un reducer tipado como unión discriminada (`loading | error | ready`) hace imposibles los estados incoherentes. La carga lanza las tres peticiones en paralelo con `Promise.all`.
+**State with `useReducer`.** A reducer typed as a discriminated union (`loading | error | ready`) makes inconsistent states impossible. Loading fires the three requests in parallel with `Promise.all`.
 
-**Cancelación optimista.** Al cancelar, la solicitud desaparece al instante. Si el servidor falla, se restaura en su posición y se muestra el error.
+**Optimistic cancellation.** When you cancel, the request disappears instantly. If the server fails, it is restored in its position and the error is shown.
 
-**Accesibilidad.** HTML semántico, `label` en todos los campos, `aria-invalid` y `aria-describedby` en los errores, `aria-live` para los mensajes, barras de progreso con `role="progressbar"` y foco visible en todos los controles.
+**Accessibility.** Semantic HTML, a `label` on every field, `aria-invalid` and `aria-describedby` on errors, `aria-live` for messages, progress bars with `role="progressbar"` and visible focus on every control.
 
-## Cómo lo he desarrollado con IA
+## How I built it with AI
 
-He usado IA (Claude) como pareja de programación para:
+I used AI (Claude) as a pair programmer to:
 
-- Proponer la arquitectura inicial y comparar alternativas (por ejemplo, `useReducer` frente a una librería de estado o de data fetching).
-- Generar los casos límite de los tests: decimales, importes negativos o presupuesto agotado.
-- Revisar la accesibilidad de los formularios.
+- Propose the initial architecture and compare alternatives (for example, `useReducer` versus a state or data-fetching library).
+- Generate edge cases for the tests: decimals, negative amounts or an exhausted budget.
+- Review the accessibility of the forms.
 
-<!-- TODO (Esti): añade aquí 1 o 2 ejemplos concretos de algo que cambiaste o corregiste respecto a lo que propuso la IA, y por qué. Es lo que más interesa en una entrevista. -->
+<!-- TODO (Esti): add 1 or 2 concrete examples of something you changed or corrected from what the AI suggested, and why. It is what interviewers care about most. -->
 
-## Arrancar en local
+## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/flex-benefits/
-npm test           # tests
-npm run build      # build de producción
+npm run dev # http://localhost:5173/flex-benefits/
+npm test # tests
+npm run build # production build
 ```
 
-Para conectar con un backend real, copia `.env.example` a `.env` y rellena `VITE_API_URL`.
+To connect to a real backend, copy `.env.example` to `.env` and fill in `VITE_API_URL`.
 
-## Estructura
+## Structure
 
 ```
 src/
-├── api/          # Contrato BenefitsApi + implementaciones HTTP y mock
-├── components/   # Componentes de UI
-├── hooks/        # useDashboard: carga de datos y acciones
-├── lib/          # Lógica pura: presupuesto, validación, formato
-├── state/        # Reducer del panel
+├── api/ # BenefitsApi contract + HTTP and mock implementations
+├── components/ # UI components
+├── hooks/ # useDashboard: data loading and actions
+├── lib/ # Pure logic: budget, validation, formatting
+├── state/ # Dashboard reducer
 └── App.tsx
 ```
 
-## Próximos pasos
+## Next steps
 
-- Selector de mes e histórico anual.
-- Migrar la carga de datos a TanStack Query (caché, reintentos).
-- Tests end-to-end con Playwright.
+- Month picker and yearly history.
+- Move data loading to TanStack Query (caching, retries).
+- End-to-end tests with Playwright.
