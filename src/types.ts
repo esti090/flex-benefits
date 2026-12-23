@@ -3,7 +3,7 @@ export type CategoryId = 'meal' | 'transport' | 'childcare' | 'training' | 'heal
 export interface Employee {
   id: string;
   name: string;
-  /** Presupuesto mensual de retribución flexible, en euros. */
+  /** Monthly flexible compensation budget, in euros. */
   monthlyBudget: number;
 }
 
@@ -13,7 +13,7 @@ export interface Benefit {
   name: string;
   provider: string;
   description: string;
-  /** Importe máximo que la empresa permite asignar a este beneficio cada mes. */
+  /** Maximum amount the company allows to allocate to this benefit each month. */
   monthlyLimit: number;
 }
 
@@ -23,7 +23,7 @@ export interface AllocationRequest {
   id: string;
   benefitId: string;
   amount: number;
-  /** Mes en formato YYYY-MM. */
+  /** Month in YYYY-MM format. */
   month: string;
   note?: string;
   status: RequestStatus;
@@ -33,9 +33,9 @@ export interface AllocationRequest {
 export type NewAllocation = Pick<AllocationRequest, 'benefitId' | 'amount' | 'month' | 'note'>;
 
 export const CATEGORY_LABELS: Record<CategoryId, string> = {
-  meal: 'Comida',
-  transport: 'Transporte',
-  childcare: 'Guardería',
-  training: 'Formación',
-  health: 'Salud',
+  meal: 'Meals',
+  transport: 'Transport',
+  childcare: 'Childcare',
+  training: 'Training',
+  health: 'Health',
 };
