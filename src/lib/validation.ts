@@ -2,20 +2,20 @@ import { z } from 'zod';
 import { formatCurrency } from './format';
 
 /**
- * El esquema depende del contexto (cuánto queda disponible), así que se crea con una factoría
- * en lugar de ser una constante. Así la regla de negocio vive en un solo sitio y se puede testear.
+ * The schema depends on context (how much is still available), so it is built with a factory
+ * instead of being a constant. That keeps the business rule in one place and makes it testable.
  */
 export function createAllocationSchema(available: number) {
   return z.object({
     amount: z.coerce
-      .number({ invalid_type_error: 'Introduce un importe válido' })
-      .positive('El importe debe ser mayor que 0')
-      .multipleOf(0.01, 'Máximo dos decimales')
-      .max(available, `Solo puedes asignar hasta ${formatCurrency(available)}`),
+      .number({ invalid_type_error: 'Enter a valid amount' })
+      .positive('The amount must be greater than 0')
+      .multipleOf(0.01, 'Use at most two decimal places')
+      .max(available, `You can only allocate up to ${formatCurrency(available)}`),
     note: z
       .string()
       .trim()
-      .max(140, 'La nota no puede superar 140 caracteres')
+      .max(140, 'The note cannot exceed 140 characters')
       .optional()
       .transform((v) => (v ? v : undefined)),
   });
