@@ -27,28 +27,28 @@ export function BenefitList({ benefits, availableFor, selectedId, onSelect }: Pr
   return (
     <section aria-labelledby="benefits-title" className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
       <h2 id="benefits-title" className="text-lg font-semibold">
-        Beneficios
+        Benefits
       </h2>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
         <label className="flex-1">
-          <span className="sr-only">Buscar beneficio</span>
+          <span className="sr-only">Search benefits</span>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar…"
+            placeholder="Search…"
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
           />
         </label>
         <label>
-          <span className="sr-only">Filtrar por categoría</span>
+          <span className="sr-only">Filter by category</span>
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value as Filter)}
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
           >
-            <option value="all">Todas las categorías</option>
+            <option value="all">All categories</option>
             {(Object.keys(CATEGORY_LABELS) as CategoryId[]).map((c) => (
               <option key={c} value={c}>
                 {CATEGORY_LABELS[c]}
@@ -59,7 +59,7 @@ export function BenefitList({ benefits, availableFor, selectedId, onSelect }: Pr
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-500">No hay beneficios que coincidan con tu búsqueda.</p>
+        <p className="mt-6 text-sm text-slate-500">No benefits match your search.</p>
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {visible.map((benefit) => {
@@ -82,9 +82,9 @@ export function BenefitList({ benefits, availableFor, selectedId, onSelect }: Pr
                   <span className="mt-1 block text-sm text-slate-600">{benefit.description}</span>
                   <span className="mt-3 block text-sm tabular-nums">
                     {available > 0 ? (
-                      <>Puedes asignar hasta <strong>{formatCurrency(available)}</strong></>
+                      <>You can allocate up to <strong>{formatCurrency(available)}</strong></>
                     ) : (
-                      <span className="text-slate-500">Sin saldo disponible este mes</span>
+                      <span className="text-slate-500">No balance left this month</span>
                     )}
                   </span>
                 </button>
