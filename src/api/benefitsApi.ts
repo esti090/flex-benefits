@@ -2,8 +2,8 @@ import type { AllocationRequest, Benefit, Employee, NewAllocation } from '../typ
 import { seedBenefits, seedEmployee, seedRequests } from './mockData';
 
 /**
- * Contrato con el backend. Los componentes dependen de esta interfaz, no de `fetch`,
- * así se puede cambiar la implementación (REST real, mock, tests) sin tocar la UI.
+ * Backend contract. Components depend on this interface, not on `fetch`,
+ * so the implementation (real REST, mock, tests) can change without touching the UI.
  */
 export interface BenefitsApi {
   getEmployee(): Promise<Employee>;
@@ -23,7 +23,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Implementación REST: GET/POST/DELETE sobre recursos JSON. */
+/** REST implementation: GET/POST/DELETE on JSON resources. */
 export function createHttpApi(baseUrl: string, fetchFn: typeof fetch = fetch): BenefitsApi {
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
     const res = await fetchFn(`${baseUrl}${path}`, {
@@ -32,7 +32,7 @@ export function createHttpApi(baseUrl: string, fetchFn: typeof fetch = fetch): B
     });
     if (!res.ok) {
       const body = (await res.json().catch(() => null)) as { message?: string } | null;
-      throw new ApiError(res.status, body?.message ?? `Error ${res.status} en ${path}`);
+      throw new ApiError(res.status, body?.message ?? `Error ${res.status} on ${path}`);
     }
     return (res.status === 204 ? undefined : await res.json()) as T;
   }
@@ -48,11 +48,11 @@ export function createHttpApi(baseUrl: string, fetchFn: typeof fetch = fetch): B
 
 interface MockOptions {
   latencyMs?: number;
-  /** Probabilidad (0-1) de que una escritura falle, para probar estados de error. */
+  /** Probability (0-1) that a write fails, to test error states. */
   failureRate?: number;
 }
 
-/** API simulada en memoria con latencia, para la demo y para desarrollar sin backend. */
+/** In-memory mock API with latency, for the demo and for developing without a backend. */
 export function createMockApi({ latencyMs = 400, failureRate = 0 }: MockOptions = {}): BenefitsApi {
   const employee = { ...seedEmployee };
   const benefits = seedBenefits.map((b) => ({ ...b }));
@@ -63,7 +63,7 @@ export function createMockApi({ latencyMs = 400, failureRate = 0 }: MockOptions 
 
   const maybeFail = () => {
     if (Math.random() < failureRate) {
-      throw new ApiError(503, 'El servicio no está disponible. Inténtalo de nuevo.');
+      throw new ApiError(503, 'The service is unavailable. Please try again.');
     }
   };
 
@@ -75,7 +75,7 @@ export function createMockApi({ latencyMs = 400, failureRate = 0 }: MockOptions 
       await delay(null);
       maybeFail();
       if (!benefits.some((b) => b.id === input.benefitId)) {
-        throw new ApiError(404, 'El beneficio no existe');
+        throw new ApiError(404, 'Benefit not found');
       }
       const created: AllocationRequest = {
         ...input,
@@ -90,9 +90,9 @@ export function createMockApi({ latencyMs = 400, failureRate = 0 }: MockOptions 
       await delay(null);
       maybeFail();
       const target = requests.find((r) => r.id === id);
-      if (!target) throw new ApiError(404, 'La solicitud no existe');
+      if (!target) throw new ApiError(404, 'Request not found');
       if (target.status !== 'pending') {
-        throw new ApiError(409, 'Solo se pueden cancelar solicitudes pendientes');
+        throw new ApiError(409, 'Only pending requests can be cancelled');
       }
       requests = requests.filter((r) => r.id !== id);
     },
