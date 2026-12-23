@@ -15,7 +15,7 @@ export type DashboardAction =
   | { type: 'loaded'; employee: Employee; benefits: Benefit[]; requests: AllocationRequest[] }
   | { type: 'failed'; error: string }
   | { type: 'requestCreated'; request: AllocationRequest }
-  /** Cancelación optimista: se quita al instante y se restaura si el servidor falla. */
+  /** Optimistic cancellation: removed instantly and restored if the server fails. */
   | { type: 'requestRemoved'; id: string }
   | { type: 'requestRestored'; request: AllocationRequest };
 
@@ -36,7 +36,7 @@ export function dashboardReducer(state: DashboardState, action: DashboardAction)
       return { status: 'error', error: action.error };
   }
 
-  // El resto de acciones solo tienen sentido con datos cargados.
+  // The remaining actions only make sense once data is loaded.
   if (state.status !== 'ready') return state;
 
   switch (action.type) {
